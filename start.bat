@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 set "WORKSHOP_DIR=%~dp0"
-if exist "%~dp0field-workshop\compose.yaml" set "WORKSHOP_DIR=%~dp0field-workshop\"
+if exist "%~dp0src\workshop\compose.yaml" set "WORKSHOP_DIR=%~dp0src\workshop\"
 cd /d "%WORKSHOP_DIR%"
 
 if not exist "%WORKSHOP_DIR%compose.yaml" goto not_extracted

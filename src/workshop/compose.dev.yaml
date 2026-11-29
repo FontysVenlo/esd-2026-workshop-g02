@@ -11,7 +11,8 @@ x-live-ui: &live-ui
 services:
   ui-watch:
     build:
-      context: .
+      context: ../..
+      dockerfile: src/workshop/Dockerfile
       target: frontend
     command: ["node", "dev/watch.mjs"]
     environment:

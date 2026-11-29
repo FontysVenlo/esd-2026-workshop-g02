@@ -1,17 +1,18 @@
 $ErrorActionPreference = 'Stop'
 
-$workshop = Join-Path $PSScriptRoot 'field-workshop'
-$output = Join-Path $PSScriptRoot 'dist'
+$repository = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$workshop = Join-Path $repository 'src/workshop'
+$output = Join-Path $repository 'src/dist'
 $archive = Join-Path $output 'northstar-workshop.zip'
 $legacyArchive = Join-Path $output 'northstar-workshop-windows.zip'
 $macLaunchers = @('start.command', 'stop.command')
 $launchers = @('start.bat', 'stop.bat') + $macLaunchers
 
 if (-not (Test-Path -LiteralPath (Join-Path $workshop 'compose.yaml'))) {
-  throw 'The field-workshop directory is missing.'
+  throw 'The src/workshop directory is missing.'
 }
 foreach ($name in $launchers) {
-  $path = Join-Path $PSScriptRoot $name
+  $path = Join-Path $repository $name
   if (-not (Test-Path -LiteralPath $path)) { throw "Missing launcher: $name" }
   if ($macLaunchers -notcontains $name) { continue }
   $content = [IO.File]::ReadAllBytes($path)
@@ -21,17 +22,34 @@ foreach ($name in $launchers) {
   if ($content -contains 13) { throw "Mac launcher must use LF line endings: $name" }
 }
 New-Item -ItemType Directory -Path $output -Force | Out-Null
-$packageFiles = Get-ChildItem -LiteralPath $workshop -Force | Where-Object { $_.Name -notin @('node_modules', '.git', 'build') }
-Compress-Archive -LiteralPath $packageFiles.FullName -DestinationPath $archive -Force
-
 # ZIPs made on Windows normally omit Unix executable permissions. Mark the Mac
 # launchers as regular, executable files and set their ZIP creator OS to Unix.
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+$stream = [IO.File]::Open($archive, [IO.FileMode]::Create)
+$zip = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create)
+function Add-PackageDirectory([string]$directory, [string]$prefix) {
+  foreach ($item in Get-ChildItem -LiteralPath $directory -Force) {
+    if ($item.Name -in @('node_modules', '.git', 'build', 'dist', '.env')) { continue }
+    $entryName = "$prefix/$($item.Name)"
+    if ($item.PSIsContainer) {
+      Add-PackageDirectory $item.FullName $entryName
+    } else {
+      [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $item.FullName, $entryName) | Out-Null
+    }
+  }
+}
+try {
+  foreach ($directory in @('src', 'docs', 'presentation')) {
+    Add-PackageDirectory (Join-Path $repository $directory) $directory
+  }
+  foreach ($name in @('README.md', 'START-HERE.txt', '.dockerignore') + $launchers) {
+    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $repository $name), $name) | Out-Null
+  }
+} finally {
+  $zip.Dispose()
+}
 $zip = [IO.Compression.ZipFile]::Open($archive, [IO.Compression.ZipArchiveMode]::Update)
 try {
-  foreach ($name in $launchers) {
-    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $PSScriptRoot $name), $name) | Out-Null
-  }
   foreach ($name in $macLaunchers) {
     $entry = $zip.GetEntry($name)
     if ($null -eq $entry) { throw "Missing Mac launcher in package: $name" }

@@ -27,6 +27,6 @@
     "curl_f_ss_x_post_http_localhost_8089_api_4": "curl -f -sS -X POST 'http://localhost:8089/api/action' -H 'Content-Type: application/json' --data '{\"action\":\"set-latency\",\"proxy\":\"inventory\",\"latencyMs\":1500}'",
     "what_happens_underneath": "What happens underneath?",
     "implementation_help": "Fault requests change the real **Toxiproxy** paths. Mitigation requests change the Storefront's live timeout and fallback policies through an internal Docker listener. No Docker socket or host shell is exposed to the console.",
-    "reference_links": "[Full technical reference](/docs/tool-reference.md) · [Grafana](http://localhost:3008/d/field-workshop/field-workshop)"
+    "reference_links": "[Grafana](http://localhost:3008/d/field-workshop/field-workshop)"
   }
 }

@@ -1,4 +1,4 @@
 **/node_modules/
-field-workshop/build/
+workshop/build/
 dist/
 **/pnpm-lock.yaml

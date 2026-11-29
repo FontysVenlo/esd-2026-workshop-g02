@@ -1,8 +1,8 @@
 #!/bin/bash
 
 workshop_dir="$(cd "$(dirname "$0")" && pwd -P)"
-if [ -f "$workshop_dir/field-workshop/compose.yaml" ]; then
-  workshop_dir="$workshop_dir/field-workshop"
+if [ -f "$workshop_dir/src/workshop/compose.yaml" ]; then
+  workshop_dir="$workshop_dir/src/workshop"
 fi
 
 fail() {

@@ -4,7 +4,7 @@ A hands-on Chaos Engineering workshop with a three-product shop. Inject Inventor
 
 ## Start
 
-1. Start Docker Desktop and wait until the engine is ready.
+1. Start Docker Desktop and wait until the engine is ready. On Linux, Docker Engine with the Compose plugin also works.
 2. If using the workshop ZIP, extract it fully.
 3. Run the launcher from the repository root or extracted folder:
 
@@ -15,9 +15,11 @@ A hands-on Chaos Engineering workshop with a three-product shop. Inject Inventor
 
 The first start downloads and builds the Docker images and may take several minutes. The launcher starts background traffic and opens all five pages once ready.
 
+On Linux, use the Bun instructions below.
+
 ### Alternative: Start with Bun 
 
-Install and start Docker Desktop. Install [Bun](https://bun.com/docs/installation) once:
+Start Docker Desktop or Docker Engine with the Compose plugin. Install [Bun](https://bun.com/docs/installation) once:
 
 Windows PowerShell:
 
@@ -25,20 +27,23 @@ Windows PowerShell:
 powershell -c "irm bun.sh/install.ps1|iex"
 ```
 
-Mac Terminal:
+Mac or Linux Terminal:
 
 ```sh
 curl -fsSL https://bun.com/install | bash
 ```
 
+On Linux, install `curl` and `unzip` first if missing (Ubuntu/Debian: `sudo apt install curl unzip`).
+
 Open a new terminal in the repository root, then run:
 
 ```sh
+cd src
 bun install --frozen-lockfile
 bun run dev
 ```
 
-Docker installs the workshop dependencies and opens the pages once ready. Saving files under `content/`, `src/` or `public/` in `field-workshop/` rebuilds and refreshes the pages. Restart after backend changes.
+Docker installs the workshop dependencies and opens the pages once ready. Saving files under `content/`, `src/` or `public/` in `src/workshop/` rebuilds and refreshes the pages. Restart after backend changes.
 
 Keep the terminal open. Press **Ctrl+C** to stop; remove the containers with:
 
@@ -62,8 +67,11 @@ Notes are saved in your browser; use **Download notes** to export them.
 
 ## Repository guide
 
-- [Chaos Engineering presentation](<Chaos_Engineering_New.pdf>): presentation slides (PDF).
-- [Challenge briefs](field-workshop/docs/assignments.md): a quick overview of the four experiments.
+- `src/workshop/`: application, Docker configuration, monitoring and tests.
+- `src/scripts/`: ZIP packaging script. Generated packages go into `src/dist/`.
+- `docs/`: challenge briefs and workshop guidance.
+- [Chaos Engineering presentation](presentation/Chaos_Engineering_New.pdf): presentation slides (PDF).
+- [Challenge briefs](docs/assignments.md): a quick overview of the four experiments.
 
 
 

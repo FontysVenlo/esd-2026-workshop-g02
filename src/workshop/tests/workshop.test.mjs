@@ -18,7 +18,7 @@ import {
   roundSeconds,
 } from '../src/shared/workshop-state.js';
 
-test('workshop overview, browser modules, and local tool guide are served', async () => {
+test('workshop overview, browser modules, and challenge briefs are served', async () => {
   const server = createStorefrontServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   try {
@@ -48,9 +48,9 @@ test('workshop overview, browser modules, and local tool guide are served', asyn
     assert.match(css, /@keyframes shackle-open/);
     assert.match(css, /@keyframes toast-arrive/);
     assert.match(css, /prefers-reduced-motion/);
-    const guide = await fetch(`${base}/docs/tool-reference.md`);
+    const guide = await fetch(`${base}/docs/assignments.md`);
     assert.equal(guide.status, 200);
-    assert.match(await guide.text(), /Toxiproxy/);
+    assert.match(await guide.text(), /Challenge briefs/);
     const tools = await fetch(`${base}/tools`);
     assert.equal(tools.status, 200);
     assert.match(await tools.text(), /tools-root/);

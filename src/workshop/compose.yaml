@@ -8,9 +8,13 @@ x-app-healthcheck: &app-healthcheck
   retries: 30
   start_period: 10s
 
+x-app-build: &app-build
+  context: ../..
+  dockerfile: src/workshop/Dockerfile
+
 services:
   lighting-inventory:
-    build: .
+    build: *app-build
     command: ["node", "services/inventory.mjs"]
     environment:
       INVENTORY_CATEGORY: lighting
@@ -19,7 +23,7 @@ services:
     healthcheck: *app-healthcheck
 
   seating-inventory:
-    build: .
+    build: *app-build
     command: ["node", "services/inventory.mjs"]
     environment:
       INVENTORY_CATEGORY: seating
@@ -28,7 +32,7 @@ services:
     healthcheck: *app-healthcheck
 
   desks-inventory:
-    build: .
+    build: *app-build
     command: ["node", "services/inventory.mjs"]
     environment:
       INVENTORY_CATEGORY: desks
@@ -37,7 +41,7 @@ services:
     healthcheck: *app-healthcheck
 
   shipping:
-    build: .
+    build: *app-build
     command: ["node", "services/shipping.mjs"]
     environment:
       PORT: 8080
@@ -45,7 +49,7 @@ services:
     healthcheck: *app-healthcheck
 
   shipping-backup:
-    build: .
+    build: *app-build
     command: ["node", "services/shipping.mjs"]
     environment:
       PORT: 8080
@@ -60,7 +64,7 @@ services:
     expose: ["8666", "8667", "8668", "8670", "8671"]
 
   proxy-init:
-    build: .
+    build: *app-build
     command: ["node", "services/proxy-init.mjs"]
     environment:
       TOXIPROXY_API: http://toxiproxy:8474
@@ -68,7 +72,7 @@ services:
       - toxiproxy
 
   storefront:
-    build: .
+    build: *app-build
     command: ["node", "services/storefront.mjs"]
     environment:
       PORT: 8080
@@ -102,7 +106,7 @@ services:
     healthcheck: *app-healthcheck
 
   fault-console:
-    build: .
+    build: *app-build
     command: ["node", "services/fault-console.mjs"]
     environment:
       PORT: 8080
@@ -120,7 +124,7 @@ services:
     healthcheck: *app-healthcheck
 
   loadgen:
-    build: .
+    build: *app-build
     command: ["node", "services/loadgen.mjs"]
     environment:
       STOREFRONT_URL: http://storefront:8080

@@ -1,9 +1,11 @@
-NORTHSTAR SUPPLY WORKSHOP - WINDOWS AND MAC
+NORTHSTAR SUPPLY WORKSHOP - WINDOWS, MAC AND LINUX
 
 1. Install and start Docker Desktop.
-2. Extract the downloaded ZIP fully. Do not run a launcher inside a ZIP preview.
+   Linux: Docker Engine with the Compose plugin also works.
+2. Extract the downloaded ZIP.
    Windows: right-click the ZIP and choose "Extract All...".
    Mac: double-click the ZIP, then open the extracted folder.
+   Linux: extract the ZIP, then follow the Linux Bun instructions in README.md.
 3. Start from the extracted folder:
    Windows: double-click "start.bat".
    Mac: double-click "start.command".
@@ -13,10 +15,11 @@ NORTHSTAR SUPPLY WORKSHOP - WINDOWS AND MAC
    In Network Faults, use "Fault injection" to create the problem and
    "Fallbacks & timeouts" to change the shop's response. No terminal is needed.
 6. Stop from the same folder with "stop.bat" (Windows) or
-   "stop.command" (Mac).
+   "stop.command" (Mac). For Linux, press Ctrl+C in the Bun terminal,
+   then run "bun run stop" from src/.
 
 The first start needs internet to download container images and may take minutes.
-Everything runs in Docker; no Node.js, npm install, or IDE is needed.
+Everything runs in Docker.
 Later starts reuse the downloaded images. Pages open after readiness checks pass.
 Keep the status window open until the browser opens.
 On a Mac, macOS may ask you to approve opening a downloaded script. Only approve
