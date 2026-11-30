@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chaos Engineering Factsheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#262626; --muted:#6b6b6b; --line:#e2e2e2; --accent:#fe5d21; --tint:#fff3ec; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:#e8e8e8; }
+  body {
+    font-family: Bierstadt, "Helvetica Neue", Arial, system-ui, sans-serif;
+    color: var(--ink); font-size: 8.7pt; line-height: 1.42;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page:last-child { break-after:auto; }
+  .page {
+    width:210mm; height:297mm; margin:8mm auto; padding:13mm 15mm 9mm;
+    background:#fff; overflow:hidden; display:flex; flex-direction:column; gap:5mm;
+    break-after: page;
+  }
+  @media print { html, body { background:none; } .page { margin:0; } }
+  h1,h2,p,ul,ol,table { margin:0; }
+
+  .top { display:flex; justify-content:space-between; align-items:baseline; }
+  .kicker { font-size:7.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .who { font-size:7.5pt; color:var(--muted); }
+  h1 { font-size:24pt; line-height:1.05; letter-spacing:-.02em; margin-top:1.5mm; }
+  .lead { font-size:11pt; line-height:1.38; }
+  .lead b { color:var(--accent); }
+
+  h2 { font-size:7.3pt; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; padding-bottom:1.3mm; border-bottom:.6pt solid var(--line); margin-bottom:2.2mm; }
+  b { font-weight:700; }
+  .muted { color:var(--muted); }
+  .quiet { color:var(--muted); font-size:8pt; }
+
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:0 9mm; flex:1; min-height:0; }
+  .col { display:flex; flex-direction:column; gap:5mm; }
+
+  .steps { list-style:none; padding:0; display:grid; gap:2.2mm; }
+  .steps li { display:grid; grid-template-columns:7mm 1fr; align-items:start; }
+  .steps .n { font-size:13pt; font-weight:800; color:var(--accent); line-height:1; }
+  .steps em { display:block; font-style:normal; color:var(--muted); }
+
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:2.2mm 6mm; }
+  .item b { display:block; }
+  .item span { color:var(--muted); display:block; line-height:1.35; }
+
+  ul.plain { list-style:none; padding:0; display:grid; gap:1.3mm; }
+  ul.plain li { padding-left:3.6mm; position:relative; }
+  ul.plain li::before { content:""; position:absolute; left:0; top:.55em; width:1.5mm; height:1.5mm; background:var(--accent); border-radius:50%; }
+  ul.plain li span { color:var(--muted); }
+
+  .tl { list-style:none; padding:0; display:grid; gap:1.6mm; border-left:1pt solid var(--ink); margin-left:.8mm; }
+  .tl li { display:grid; grid-template-columns:15mm 1fr; padding-left:4mm; position:relative; }
+  .tl li::before { content:""; position:absolute; left:-1.6mm; top:.5em; width:2.2mm; height:2.2mm; border-radius:50%; background:var(--accent); }
+  .tl span { color:var(--muted); }
+  .tl span b { color:var(--ink); }
+
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:7pt; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:0 2.5mm 1.3mm 0; border-bottom:.6pt solid var(--line); }
+  td { padding:1.2mm 2.5mm 1.2mm 0; border-bottom:.5pt solid var(--line); vertical-align:top; }
+  td.k { font-weight:700; white-space:nowrap; width:1%; }
+  td.num { width:5mm; font-weight:800; color:var(--accent); }
+  tr.hl td { background:var(--tint); }
+  tr:last-child td { border-bottom:0; }
+  table.big td { padding:2mm 2.5mm 2mm 0; }
+
+  .arch { display:flex; align-items:stretch; gap:1.8mm; }
+  .node { flex:1; border:.6pt solid var(--line); border-radius:1.5mm; padding:1.8mm 1.2mm; text-align:center; font-size:7.6pt; color:var(--muted); line-height:1.3; }
+  .node b { display:block; color:var(--ink); font-size:8.3pt; }
+  .node.hot { border-color:var(--accent); background:var(--tint); }
+  .arr { align-self:center; color:var(--muted); }
+
+  .callout { border-left:2pt solid var(--accent); padding-left:3mm; }
+  .callout b { color:var(--accent); }
+  .insights { display:grid; grid-template-columns:1fr 1fr; gap:2.2mm 6mm; }
+
+  ol.q { padding-left:4.2mm; display:grid; gap:1.1mm; }
+  footer { margin-top:auto; display:flex; justify-content:space-between; gap:6mm; font-size:7pt; color:var(--muted); }
+
+  table.mit td { padding:1.2mm 3mm 1.2mm 0; }
+  table.mit td.k { color:var(--accent); }
+  table.three td.k { width:22mm; }
+  table.three td { padding:1mm 2mm 1mm 0; }
+  .flow { display:flex; align-items:stretch; gap:1.8mm; }
+  .tmpl { list-style:none; padding:0; display:grid; gap:1.3mm; }
+  .tmpl li { border-bottom:.5pt dashed var(--line); padding-bottom:1mm; }
+  .tmpl li i { color:var(--muted); font-style:normal; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: THEORY -->
+<section class="page">
+  <div>
+    <div class="top"><span class="kicker">Factsheet · Theory</span><span class="who">Felix Görtz &amp; Robert Jurczak · ESD 2026</span></div>
+    <h1>Chaos Engineering</h1>
+  </div>
+
+  <p class="lead"><b>Controlled experiments that test assumptions</b> about a system's resilience. Each one needs an <b>explicit hypothesis</b>, a <b>realistic disruption</b> and a <b>measurable outcome</b>.</p>
+
+  <div class="cols">
+    <div class="col">
+      <div>
+        <h2>What is it used for?</h2>
+        <ul class="plain">
+          <li><b>Find hidden weaknesses</b> <span>and dependency failures before customers do.</span></li>
+          <li><b>Check recovery</b> <span>and error handling under real faults.</span></li>
+          <li><b>Prioritise resilience work</b>, <span>especially for critical infrastructure.</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>The five-step experiment cycle</h2>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Define steady state and acceptable limits</b><em>What does "healthy" look like? Pick measurable metrics.</em></div></li>
+          <li><span class="n">2</span><div><b>State a hypothesis you can disprove</b><em>"Chair and desk stay live when the lamp check is slow."</em></div></li>
+          <li><span class="n">3</span><div><b>Inject one fault within a bounded scope</b><em>One dependency, a fixed window, a stop condition.</em></div></li>
+          <li><span class="n">4</span><div><b>Compare outcomes against the baseline</b><em>Same action, same traffic, same observation window.</em></div></li>
+          <li><span class="n">5</span><div><b>Improve, retest and verify recovery</b><em>Apply a mitigation, rerun the same fault, check cleanup.</em></div></li>
+        </ol>
+      </div>
+
+      <div>
+        <h2>Memory hook: Emir's ice cream shop</h2>
+        <p>Power goes out, the thermostat breaks, the dispenser clogs, the lever breaks, the milk spoils, the milk-to-flavour ratio is off, the best seller runs out. Each is an <b>assumption that can fail</b>. Ask "what would I do?" <i>before</i> it happens, then test it on purpose.</p>
+      </div>
+
+      <div>
+        <h2>When should you use it?</h2>
+        <p>When a fault can <b>slow down or halt the business</b> and the consequences are <b>monetary, legal or even life-threatening</b>.</p>
+        <p class="callout" style="margin-top:2mm">Siemens estimates a large automotive plant loses <b>$2.3 million per hour</b> of unplanned downtime (2024 report).</p>
+      </div>
+
+      <div>
+        <h2>What we learned today</h2>
+        <ol class="q">
+          <li>Controlled experiments test assumptions about resilience.</li>
+          <li>A faulty dependency can disrupt the wider system.</li>
+          <li>Each failure mechanism needs an appropriate protection.</li>
+          <li>Retesting reveals improvements and remaining weaknesses.</li>
+          <li>We can apply the cycle with clear metrics and limits.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="col">
+      <div>
+        <h2>Where it came from</h2>
+        <ul class="tl">
+          <li><b>1994</b><span><b>FTAPE</b> (NASA-funded, Univ. of Illinois): fault injection combined with a controllable workload.</span></li>
+          <li><b>2006</b><span><b>Google DiRT</b>, Disaster Recovery Testing: exposes risks in systems and business processes.</span></li>
+          <li><b>2008</b><span>Netflix database corruption <b>halts DVD shipments for three days</b>. Netflix moves to distributed cloud infrastructure.</span></li>
+          <li><b>2012</b><span>Netflix releases <b>Chaos Monkey</b>, the first public chaos engineering tool.</span></li>
+          <li><b>2016</b><span>The principles and experimental approach are written down (Basiri et al.).</span></li>
+        </ul>
+        <p class="quiet" style="margin-top:1.5mm">Netflix did not invent it, they made it popular: design for redundancy and graceful fault handling, then test that the service survives component failure.</p>
+      </div>
+
+      <div>
+        <h2>How do we control the risk?</h2>
+        <ul class="plain">
+          <li><b>Limit scope and duration.</b> <span>One instance, one dependency, a share of traffic. Expand only with confidence.</span></li>
+          <li><b>Monitor service and user outcomes.</b> <span>No observability, no experiment.</span></li>
+          <li><b>Set stop thresholds and name an owner.</b> <span>Someone decides when to abort.</span></li>
+          <li><b>Plan recovery and verify cleanup.</b> <span>Remove the fault, restore settings, confirm healthy.</span></li>
+        </ul>
+        <p class="callout" style="margin-top:2.2mm">Safe chaos is <b>controlled, observable, repeatable and gradually scaled.</b></p>
+      </div>
+
+      <div>
+        <h2>Four goals</h2>
+        <div class="pair">
+          <div class="item"><b>Resilience</b><span>Components fail, the system keeps serving users.</span></div>
+          <div class="item"><b>Reliability</b><span>Behaves as expected, consistently, over time.</span></div>
+          <div class="item"><b>Observability</b><span>You see what broke, where, and who was affected.</span></div>
+          <div class="item"><b>Recovery</b><span>Back to healthy fast, mostly automatically.</span></div>
+        </div>
+      </div>
+
+      <div>
+        <h2>What it is <u>not</u></h2>
+        <table>
+          <tr><td class="k">Unit testing</td><td class="muted">Behaviour of individual units</td></tr>
+          <tr><td class="k">Integration / E2E</td><td class="muted">Interactions and complete user flows</td></tr>
+          <tr><td class="k">Load testing</td><td class="muted">System performance under demand</td></tr>
+          <tr class="hl"><td class="k">Chaos</td><td><b>System behaviour under disruptions</b></td></tr>
+        </table>
+        <p class="quiet" style="margin-top:1.5mm">It complements other testing, it does not replace it.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer><span>Chaos Engineering · ESD 2026 · Görtz &amp; Jurczak</span><span>1 / 2</span></footer>
+</section>
+
+<!-- PAGE 2: MITIGATIONS AND TOOLS -->
+<section class="page">
+  <div>
+    <div class="top"><span class="kicker">Factsheet · Mitigations &amp; tools</span><span class="who">Felix Görtz &amp; Robert Jurczak · ESD 2026</span></div>
+    <h1>Protect, then prove it</h1>
+  </div>
+
+  <p class="lead">Each failure mechanism needs <b>an appropriate protection</b>. Tools inject the fault, mitigations contain it, and <b>retesting</b> shows what improved and what is still weak.</p>
+
+  <div>
+    <h2>Mitigation techniques</h2>
+    <table class="mit">
+      <tr><th>Technique</th><th>Main purpose</th><th>When to use it</th><th>In today's workshop</th></tr>
+      <tr><td class="k">Timeout</td><td>Stop waiting after a set time</td><td>A dependency responds too slowly</td><td class="muted">400&nbsp;ms Inventory timeout (Ch. 1), 400&nbsp;ms Shipping timeout (Ch. 4). Frees the worker.</td></tr>
+      <tr><td class="k">Circuit breaker</td><td>Temporarily stop calls to a failing service</td><td>A service fails repeatedly</td><td class="muted">Turned on with fallback: pauses a failing path for 5&nbsp;s, then sends one recovery probe.</td></tr>
+      <tr><td class="k">Fallback / failover</td><td>Use a substitute result or another service</td><td>The main service cannot give a usable result</td><td class="muted">Lamp shows unconfirmed stock or an unavailable quote, chair and desk stay live (Ch. 2).</td></tr>
+      <tr><td class="k">Response validation</td><td>Check data against expected rules</td><td>Responses may contain invalid data</td><td class="muted">Not in the lab. Example: reject a negative price or a quote with missing fields.</td></tr>
+      <tr><td class="k">Resource isolation</td><td>Keep separate pools of resources (bulkhead)</td><td>One fault could exhaust shared resources</td><td class="muted">Two shared workers: slow lamp checks block the chair. Separate pools contain it.</td></tr>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <div>
+        <h2>Examples</h2>
+        <ul class="plain">
+          <li><b>Timeout:</b> <span>your application contacts a payment service that takes too long to respond. Set a 3-second timeout so the application stops waiting instead of hanging indefinitely.</span></li>
+          <li><b>Circuit breaker:</b> <span>your application repeatedly tries to contact a failing shipping service. The circuit breaker temporarily stops requests to that service to prevent further failures.</span></li>
+          <li><b>Fallback / failover:</b> <span>your application uses Google Maps to calculate delivery distances, but Google Maps becomes unavailable. Switch to an alternative mapping service or use a cached result.</span></li>
+          <li><b>Response validation:</b> <span>your weather API returns a temperature of 999&nbsp;°C. Validate the response against expected rules and reject invalid data instead of using it.</span></li>
+          <li><b>Resource isolation:</b> <span>your application sends emails, processes payments and generates reports. Give each function separate resources so a backlog of emails cannot prevent payments from being processed.</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Mitigations have a cost</h2>
+        <ul class="plain">
+          <li><b>Timeout too short:</b> <span>healthy but slow calls fail too.</span></li>
+          <li><b>Fallback:</b> <span>the customer sees less information (unconfirmed stock, no lamp quote).</span></li>
+          <li><b>Breaker:</b> <span>a short spike when it probes again, and a delay before recovery is noticed.</span></li>
+          <li><b>Always retest</b> <span>with the same fault and window, and note what is still degraded.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <div>
+        <h2>Chaos engineering tools</h2>
+        <table class="three">
+          <tr><th>Tool</th><th>Main purpose</th><th>Environment</th></tr>
+          <tr><td class="k">Chaos Monkey</td><td>Random instance termination</td><td class="muted">Instance failure</td></tr>
+          <tr><td class="k">LitmusChaos</td><td>Kubernetes fault experiments</td><td class="muted">Cluster workloads</td></tr>
+          <tr><td class="k">Gremlin</td><td>Controlled fault injection</td><td class="muted">Managed platform</td></tr>
+          <tr><td class="k">AWS FIS</td><td>AWS fault experiments</td><td class="muted">AWS resources</td></tr>
+          <tr class="hl"><td class="k">Toxiproxy</td><td>Latency, bandwidth, connection faults</td><td>TCP dependencies <b>(used today)</b></td></tr>
+          <tr><td class="k">Pumba</td><td>Container and network faults</td><td class="muted">Docker containers</td></tr>
+          <tr><td class="k">JMeter</td><td>Load and performance testing</td><td class="muted">Complementary testing</td></tr>
+        </table>
+        <p class="quiet" style="margin-top:1.5mm">Pick by where faults live: containers, cluster, cloud or network. Pair with dashboards (today: Grafana).</p>
+      </div>
+
+      <div>
+        <h2>Experiment report template</h2>
+        <ul class="tmpl">
+          <li>We expected <i>____</i>.</li>
+          <li>We observed <i>____</i>.</li>
+          <li style="color:var(--accent);font-weight:700">We changed ____ because ____.</li>
+          <li>Under the same fault, <i>____</i> improved, because <i>____</i>.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <footer><span>Sources: Basiri et al. 2016 · principlesofchaos.org · IBM · Siemens/Senseye 2024 · Netflix · AWS Well-Architected REL12-BP04 · Microsoft Cloud Design Patterns · Toxiproxy, JMeter, Pumba docs</span><span style="white-space:nowrap">2 / 2</span></footer>
+</section>
+
+</body>
+</html>
