@@ -8,7 +8,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 8,
+  "version": 9,
   "refresh": "5s",
   "time": {
     "from": "now-15m",
@@ -63,7 +63,7 @@
       "id": 12,
       "type": "stat",
       "title": "Waiting requests",
-      "description": "Product checks waiting for a free worker.",
+      "description": "Product checks waiting for a free Storefront worker. A queued check is rejected if no worker becomes available within 1000 ms. A full queue rejects new checks immediately.",
       "datasource": {
         "type": "prometheus",
         "uid": "field-prometheus"
@@ -152,13 +152,13 @@
           "interval": "5s"
         }
       ],
-      "description": "Busy workers, waiting requests and the worker limit. Updated every two seconds; short spikes may be missed."
+      "description": "Busy Storefront workers, waiting product checks and the worker limit."
     },
     {
       "id": 13,
       "type": "stat",
       "title": "Rejected since restart",
-      "description": "Requests rejected because the worker was busy. Counts since Storefront started; compare the increase during your experiment.",
+      "description": "Capacity rejections: product checks rejected after waiting 1000 ms for a free Storefront worker, or immediately when the queue is full.",
       "datasource": {
         "type": "prometheus",
         "uid": "field-prometheus"
@@ -452,45 +452,7 @@
           "interval": "5s"
         }
       ],
-      "description": "Invalid replies blocked since Storefront started. Counts can rise while customers still see earlier valid values."
-    },
-    {
-      "id": 19,
-      "type": "timeseries",
-      "title": "Product results",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "field-prometheus"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 35,
-        "w": 24,
-        "h": 7
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "reqps",
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 0,
-            "showPoints": "never",
-            "spanNulls": false
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum by (sku, outcome) (rate(workshop_product_results_total[1m]))",
-          "legendFormat": "{{sku}} · {{outcome}}",
-          "interval": "5s"
-        }
-      ],
-      "description": "Live: main-service reply. Degraded: backup, saved or missing information. Capacity: no worker available in time. Timeout: service took too long. Circuit open: call skipped. Failure: other error. HTTP 200 can still contain failed products."
+      "description": "Data validation rejections: invalid Inventory or Shipping replies discarded when Check response data is enabled."
     },
     {
       "id": 17,
@@ -499,16 +461,54 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 42,
+        "y": 35,
         "w": 24,
         "h": 1
       },
       "panels": [
         {
+          "id": 19,
+          "type": "timeseries",
+          "title": "Product results",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "field-prometheus"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 36,
+            "w": 24,
+            "h": 7
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "reqps",
+              "custom": {
+                "drawStyle": "line",
+                "lineInterpolation": "linear",
+                "lineWidth": 2,
+                "fillOpacity": 0,
+                "showPoints": "never",
+                "spanNulls": false
+              }
+            },
+            "overrides": []
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum by (sku, outcome) (rate(workshop_product_results_total[1m]))",
+              "legendFormat": "{{sku}} · {{outcome}}",
+              "interval": "5s"
+            }
+          ],
+          "description": "Completed product checks per second, averaged over the previous minute. For data quality, use Response checks."
+        },
+        {
           "id": 14,
           "type": "stat",
           "title": "New rejections · last minute (estimate)",
-          "description": "Estimated number of requests rejected because the worker was busy in the last minute.",
+          "description": "Estimated number of capacity rejections in the last minute: product checks waiting 1000 ms for a free Storefront worker, or rejected immediately because the queue is full. Invalid data blocked by validation is counted separately in Responses rejected.",
           "datasource": {
             "type": "prometheus",
             "uid": "field-prometheus"
@@ -585,7 +585,7 @@
               "interval": "5s"
             }
           ],
-          "description": "Requests rejected per second because the worker was busy."
+          "description": "Capacity rejections per second, averaged over the previous minute: product checks waiting 1000 ms for a free Storefront worker, or rejected immediately because the queue is full. Invalid data blocked by validation is counted separately in Responses rejected."
         },
         {
           "id": 10,
@@ -839,7 +839,7 @@
               "interval": "5s"
             }
           ],
-          "description": "Percentage of customer API replies with HTTP 200. Individual products may still have errors; check Product results."
+          "description": "Percentage of customer API replies with HTTP 200. Individual products may still have errors; check Product results in More diagnostics. For data quality, use Response checks."
         }
       ]
     }
