@@ -82,9 +82,10 @@ Notes are saved in your browser; use **Download notes** to export them.
 ## Repository guide
 
 - `src/workshop/`: application, Docker configuration, monitoring and tests.
-- `src/scripts/`: ZIP packaging script. Generated packages go into `src/dist/`.
+- `src/scripts/`: ZIP packaging script.
 - `docs/`: challenge briefs and workshop guidance.
-- [Chaos Engineering presentation](presentation/Chaos_Engineering_New.pdf): presentation slides (PDF).
+- [Chaos Engineering presentation](presentation/Chaos_Engineering.pdf): presentation slides (PDF).
+- [Chaos Engineering fact sheet](factsheet/factsheet.pdf): presentation slides (PDF).
 - [Challenge briefs](docs/assignments.md): a quick overview of the four experiments.
 
 
