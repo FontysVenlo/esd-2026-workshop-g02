@@ -333,6 +333,10 @@ a:focus-visible {
 .controls label {
   margin: 0.4rem 0;
 }
+.controls input,
+.controls select {
+  height: 2.75rem;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
