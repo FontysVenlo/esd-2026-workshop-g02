@@ -94,7 +94,7 @@ Notes are saved in your browser; use **Download notes** to export them.
 - `src/scripts/`: ZIP packaging script.
 - `docs/`: challenge briefs and workshop guidance.
 - [Chaos Engineering presentation](presentation/Chaos_Engineering.pdf): presentation slides (PDF).
-- [Chaos Engineering fact sheet](factsheet/factsheet.pdf): presentation slides (PDF).
+- [Chaos Engineering fact sheet](factsheet/factsheet.pdf): fact sheet (PDF).
 - [Challenge briefs](docs/assignments.md): a quick overview of the four experiments.
 
 
