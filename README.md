@@ -55,6 +55,52 @@ bash ./start.command
 ```
 
 This uses the launcher's Docker-path detection and opens the browser tabs without double-clicking the downloaded file. Do not paste the whole contents of a `.command` or `.bat` file into a terminal: their file-location variables only work correctly when the file runs as a script.
+## Stop
+
+| Platform | Stop |
+| --- |-----|
+| Windows | Double-click `stop.bat` |
+| Mac | Double-click `stop.command` |
+
+Or run this from the repository root on any platform:
+
+```sh
+docker compose -f src/workshop/compose.yaml --profile load down
+```
+
+On Mac, `bash ./stop.command` also works from the repository root. Browser notes remain saved in your browser.
+
+
+## Pages
+
+
+| Page                                          | Address |
+|-----------------------------------------------| --- |
+| Workshop and challenges                       | [localhost:8088](http://localhost:8088) |
+| Storefront                                    | [localhost:8088/storefront](http://localhost:8088/storefront) |
+| Network Faults                                | [localhost:8089](http://localhost:8089) |
+| Grafana                                       | [Workshop dashboard](http://localhost:3008/d/field-workshop/field-workshop) |
+| Prometheus (Used to collect data for Grafana) | [localhost:9098](http://localhost:9098) |
+
+## Run an experiment
+
+Open Challenge 1 in the workshop. Measure a healthy baseline, inject a fault in **Network Faults**, then apply protections under **Fallbacks & timeouts**. Compare Storefront results and Grafana over equal 60–90-second windows with unchanged traffic. Clear faults and restore default settings afterward.
+
+Notes are saved in your browser; use **Download notes** to export them.
+
+## Repository guide
+
+- `src/workshop/`: application, Docker configuration, monitoring and tests.
+- `src/scripts/`: ZIP packaging script.
+- `docs/`: challenge briefs and workshop guidance.
+- [Chaos Engineering presentation](presentation/Chaos_Engineering.pdf): presentation slides (PDF).
+- [Chaos Engineering fact sheet](factsheet/factsheet.pdf): presentation slides (PDF).
+- [Challenge briefs](docs/assignments.md): a quick overview of the four experiments.
+
+
+
+_Optional: trouble shooting and development_
+---
 
 ### Startup troubleshooting
 
@@ -82,22 +128,8 @@ $env:Path = "$env:ProgramFiles\Docker\Docker\resources\bin;$env:LOCALAPPDATA\Pro
 docker --version
 ```
 
-## Stop
+### Development
 
-| Platform | Stop |
-| --- |-----|
-| Windows | Double-click `stop.bat` |
-| Mac | Double-click `stop.command` |
-
-Or run this from the repository root on any platform:
-
-```sh
-docker compose -f src/workshop/compose.yaml --profile load down
-```
-
-On Mac, `bash ./stop.command` also works from the repository root. Browser notes remain saved in your browser.
-
-## Optional: development with Bun
 
 Use this only when editing the workshop with live UI rebuilding. Docker must still be installed, running and available to the terminal. For attending the workshop, use [Start](#start) above.
 
@@ -151,31 +183,7 @@ bun --version
 If that works, add the Bun directory to your shell configuration (Mac/Linux) or user PATH (Windows) using the [Bun installation instructions](https://bun.com/docs/installation). If it still fails, the Bun installation itself needs checking.
 
 
-## Pages
 
-
-| Page                                          | Address |
-|-----------------------------------------------| --- |
-| Workshop and challenges                       | [localhost:8088](http://localhost:8088) |
-| Storefront                                    | [localhost:8088/storefront](http://localhost:8088/storefront) |
-| Network Faults                                | [localhost:8089](http://localhost:8089) |
-| Grafana                                       | [Workshop dashboard](http://localhost:3008/d/field-workshop/field-workshop) |
-| Prometheus (Used to collect data for Grafana) | [localhost:9098](http://localhost:9098) |
-
-## Run an experiment
-
-Open Challenge 1 in the workshop. Measure a healthy baseline, inject a fault in **Network Faults**, then apply protections under **Fallbacks & timeouts**. Compare Storefront results and Grafana over equal 60–90-second windows with unchanged traffic. Clear faults and restore default settings afterward.
-
-Notes are saved in your browser; use **Download notes** to export them.
-
-## Repository guide
-
-- `src/workshop/`: application, Docker configuration, monitoring and tests.
-- `src/scripts/`: ZIP packaging script.
-- `docs/`: challenge briefs and workshop guidance.
-- [Chaos Engineering presentation](presentation/Chaos_Engineering.pdf): presentation slides (PDF).
-- [Chaos Engineering fact sheet](factsheet/factsheet.pdf): presentation slides (PDF).
-- [Challenge briefs](docs/assignments.md): a quick overview of the four experiments.
 
 
 
