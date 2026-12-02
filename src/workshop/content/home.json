@@ -42,7 +42,7 @@
     "get_started": "GET STARTED",
     "quick_start": "Quick start",
     "start_the_stack": "Start the stack (ZIP or Repo)",
-    "extract_the_zip_start_docker_desktop_then_double_click": "Extract the ZIP and start Docker. Use start.bat (Windows), start.command (Mac), or bun run dev from src/ (Windows, Mac and Linux). See README.md for setup.",
+    "extract_the_zip_start_docker_desktop_then_double_click": "Extract the ZIP and start Docker Desktop. Use start.bat (Windows), start.command (Mac), or the Docker-only terminal instructions in README.md (Windows, Mac and Linux). Bun is only needed for development. See README.md if a launcher is blocked or a command is not found.",
     "read_the_customer_problem": "Read the customer problem",
     "open_challenge_1_in_the_sidebar_its_brief_explains": "Open Challenge 1 for its tasks. Come back here to see the five-step guide whenever you need it.",
     "run_it_then_record_it": "Run it, then record it",

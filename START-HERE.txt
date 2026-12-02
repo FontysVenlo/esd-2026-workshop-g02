@@ -1,11 +1,13 @@
 NORTHSTAR SUPPLY WORKSHOP - WINDOWS, MAC AND LINUX
 
-1. Install and start Docker Desktop.
+1. Install and start Docker Desktop. Complete its first-run setup and any
+   requested restart, then wait until the engine is ready.
    Linux: Docker Engine with the Compose plugin also works.
+   Bun, Node.js and Git are not required for participants.
 2. Extract the downloaded ZIP.
    Windows: right-click the ZIP and choose "Extract All...".
    Mac: double-click the ZIP, then open the extracted folder.
-   Linux: extract the ZIP, then follow the Linux Bun instructions in README.md.
+   Linux: extract the ZIP, then use the terminal command below.
 3. Start from the extracted folder:
    Windows: double-click "start.bat".
    Mac: double-click "start.command".
@@ -15,12 +17,34 @@ NORTHSTAR SUPPLY WORKSHOP - WINDOWS, MAC AND LINUX
    In Network Faults, use "Fault injection" to create the problem and
    "Fallbacks & timeouts" to change the shop's response. No terminal is needed.
 6. Stop from the same folder with "stop.bat" (Windows) or
-   "stop.command" (Mac). For Linux, press Ctrl+C in the Bun terminal,
-   then run "bun run stop" from src/.
+   "stop.command" (Mac), or use the terminal stop command below.
 
 The first start needs internet to download container images and may take minutes.
 Everything runs in Docker.
 Later starts reuse the downloaded images. Pages open after readiness checks pass.
 Keep the status window open until the browser opens.
-On a Mac, macOS may ask you to approve opening a downloaded script. Only approve
-if you received this ZIP from your trusted workshop organizer.
+
+IF A DOWNLOADED LAUNCHER IS BLOCKED
+Mac: try opening the file, then go to System Settings > Privacy & Security >
+Open Anyway. Start and stop may each need approval.
+Windows: downloaded batch files may also be blocked. For a trusted download,
+right-click the ZIP > Properties > Unblock > Apply (if available), then extract
+it again. See README.md for details and Microsoft's instructions.
+
+TERMINAL ALTERNATIVE - WINDOWS POWERSHELL, MAC OR LINUX
+After installing Docker, fully close and reopen your terminal application.
+Open it in the extracted repository root: the folder with README.md and src/.
+Check these commands first:
+  docker --version
+  docker compose version
+  docker info
+If any fails, follow Startup troubleshooting in README.md before continuing.
+Start (paste this as one line):
+  docker compose -f src/workshop/compose.yaml --profile load up --build -d --wait --wait-timeout 120
+After it succeeds, open http://localhost:8088 manually. This command does not
+open browser tabs. Containers keep running after the terminal closes.
+Stop from the same repository root:
+  docker compose -f src/workshop/compose.yaml --profile load down
+
+Mac users can also run "bash ./start.command" or "bash ./stop.command" in the
+repository root to use the launchers through Terminal.
